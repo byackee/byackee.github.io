@@ -1,4 +1,4 @@
-# Anariel (@byackee) — Project Hub
+# Byackee (@byackee) — Project Hub
 
 Personal Linktree-style project hub hosted on GitHub Pages at **<https://byackee.github.io/>**.
 
