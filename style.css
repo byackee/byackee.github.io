@@ -592,3 +592,154 @@ footer a:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
+
+.btn-secondary.qr-trigger,
+.qr-close {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.feat-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.stat-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.stat-pill[hidden] {
+  display: none;
+}
+
+/* Native Modal QR Dialog */
+dialog.qr-dialog {
+  margin: auto;
+  max-width: min(400px, calc(100vw - 2rem));
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-hover);
+  padding: 0;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.qr-dialog {
+    transform: scale(0.94);
+  }
+}
+
+dialog.qr-dialog::backdrop {
+  background-color: rgb(0 0 0 / 0);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.qr-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+:is(dialog.qr-dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  :is(dialog.qr-dialog[open]):where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(dialog.qr-dialog[open]):where(:not([data-closing])) {
+    transform: scale(1);
+  }
+
+  @starting-style {
+    :is(dialog.qr-dialog[open]):where(:not([data-closing])) {
+      transform: scale(0.94);
+    }
+  }
+}
+
+:is(dialog.qr-dialog[open]):where(:not([data-closing]))::backdrop {
+  background-color: rgb(0 0 0 / 0.55);
+}
+
+@starting-style {
+  :is(dialog.qr-dialog[open]):where(:not([data-closing]))::backdrop {
+    background-color: rgb(0 0 0 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.qr-dialog,
+  dialog.qr-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+.qr-dialog-inner {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+}
+
+.qr-dialog-inner h1 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.qr-hint {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.qr-frame {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  display: inline-flex;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.qr-frame svg {
+  display: block;
+}
+
+.qr-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 0.15rem;
+}
+
+.qr-close {
+  border: none;
+  flex: 1 1 auto;
+}
