@@ -258,6 +258,9 @@
       }),
       fetch('https://api.npmjs.org/downloads/point/last-month/muxbay').then(function (r) {
         return r.ok ? r.json() : null;
+      }),
+      fetch('https://api.github.com/repos/DataWeave-Labs/muxbay').then(function (r) {
+        return r.ok ? r.json() : null;
       })
     ]).then(function (results) {
       var stars = {};
@@ -267,6 +270,9 @@
             stars[repo.name] = repo.stargazers_count;
           }
         });
+      }
+      if (results[2].status === 'fulfilled' && results[2].value && typeof results[2].value.stargazers_count === 'number') {
+        stars.muxbay = results[2].value.stargazers_count;
       }
       var npmDownloads = results[1].status === 'fulfilled' && results[1].value && typeof results[1].value.downloads === 'number'
         ? results[1].value.downloads

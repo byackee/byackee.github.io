@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://byackee.github.io/sitemap.xml
-Sitemap: https://byackee.github.io/muxbay/sitemap.xml
+Sitemap: https://dataweave-labs.github.io/muxbay/sitemap.xml
